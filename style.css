@@ -2,16 +2,25 @@
 :root {
   color-scheme: light dark;
 
-  /* Couleurs : light-dark(clair, sombre). Chaque valeur n'est écrite qu'une fois ;
-     le thème suit l'appareil via color-scheme, sans script. */
-  --couleur-fond: light-dark(#fbf8f4, #1a1715);       /* fond de page : crème / noir chaud */
-  --couleur-carte: light-dark(#ffffff, #252120);      /* fond des cartes et étiquettes */
-  --couleur-texte: light-dark(#1f1b18, #f3ece4);      /* texte courant */
-  --couleur-discret: light-dark(#5c524b, #b9aea4);    /* texte secondaire, dates */
-  --couleur-accent: light-dark(#9c3f27, #e8957d);     /* terracotta : liens et titres */
-  --couleur-sur-accent: light-dark(#ffffff, #1a1715); /* texte sur fond terracotta (.btn) */
-  --couleur-filet: light-dark(#d9cfc5, #3d3632);      /* filets et bordures (décoratif) */
-  --couleur-focus: light-dark(#9c3f27, #e8957d);      /* anneau de focus clavier */
+  /* Valeurs brutes : chaque couleur n'est écrite qu'une seule fois, ici. */
+  --clair-fond: #fbf8f4;       --sombre-fond: #1a1715;
+  --clair-carte: #ffffff;      --sombre-carte: #252120;
+  --clair-texte: #1f1b18;      --sombre-texte: #f3ece4;
+  --clair-discret: #5c524b;    --sombre-discret: #b9aea4;
+  --clair-accent: #9c3f27;     --sombre-accent: #e8957d;
+  --clair-sur-accent: #ffffff; --sombre-sur-accent: #1a1715;
+  --clair-filet: #d9cfc5;      --sombre-filet: #3d3632;
+  --clair-focus: #9c3f27;      --sombre-focus: #e8957d;
+
+  /* Couleurs utilisées par le site (thème clair par défaut) */
+  --couleur-fond: var(--clair-fond);             /* fond de page : crème / noir chaud */
+  --couleur-carte: var(--clair-carte);           /* fond des cartes et étiquettes */
+  --couleur-texte: var(--clair-texte);           /* texte courant */
+  --couleur-discret: var(--clair-discret);       /* texte secondaire, dates */
+  --couleur-accent: var(--clair-accent);         /* terracotta : liens et titres */
+  --couleur-sur-accent: var(--clair-sur-accent); /* texte sur fond terracotta (.btn) */
+  --couleur-filet: var(--clair-filet);           /* filets et bordures (décoratif) */
+  --couleur-focus: var(--clair-focus);           /* anneau de focus clavier */
 
   /* Polices */
   --font-serif: "Playfair Display", Georgia, serif;   /* titres */
@@ -29,9 +38,32 @@
   --radius-m: 0.75rem; /* cartes, images */
   --radius-pill: 999px; /* éléments arrondis (étiquettes) */
 }
+/* Thème sombre quand l'appareil l'est : redéfinit seulement les variables --couleur-*. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --couleur-fond: var(--sombre-fond);
+    --couleur-carte: var(--sombre-carte);
+    --couleur-texte: var(--sombre-texte);
+    --couleur-discret: var(--sombre-discret);
+    --couleur-accent: var(--sombre-accent);
+    --couleur-sur-accent: var(--sombre-sur-accent);
+    --couleur-filet: var(--sombre-filet);
+    --couleur-focus: var(--sombre-focus);
+  }
+}
 /* Le bouton de bascule pose data-theme sur <html> pour forcer un thème. */
 :root[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --couleur-fond: var(--sombre-fond);
+  --couleur-carte: var(--sombre-carte);
+  --couleur-texte: var(--sombre-texte);
+  --couleur-discret: var(--sombre-discret);
+  --couleur-accent: var(--sombre-accent);
+  --couleur-sur-accent: var(--sombre-sur-accent);
+  --couleur-filet: var(--sombre-filet);
+  --couleur-focus: var(--sombre-focus);
+}
 
 * { box-sizing: border-box; }
 body { margin: 0; font: 1.05rem/1.65 var(--font-sans); background: var(--couleur-fond); color: var(--couleur-texte); }
