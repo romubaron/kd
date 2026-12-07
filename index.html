@@ -334,11 +334,12 @@
       var dlg = document.createElement("dialog"), opener = null, items = [], idx = 0;
       dlg.className = "viewer";
       dlg.innerHTML = '<div class="viewer-body"></div><p class="viewer-caption" aria-live="polite"></p>' +
-        '<div class="viewer-bar"><button type="button" class="btn btn--ghost" data-act="prev">Précédente</button>' +
+        '<p class="viewer-fallback"><a href="#" target="_blank" rel="noopener"></a></p><div class="viewer-bar"><button type="button" class="btn btn--ghost" data-act="prev">Précédente</button>' +
         '<button type="button" class="btn btn--ghost" data-act="next">Suivante</button>' +
         '<button type="button" class="btn" data-act="close">Fermer</button></div>';
       document.body.appendChild(dlg);
       var body = dlg.querySelector(".viewer-body"), cap = dlg.querySelector(".viewer-caption");
+      var fb = dlg.querySelector(".viewer-fallback"), fbl = fb.firstChild;
       var prev = dlg.querySelector("[data-act=prev]"), next = dlg.querySelector("[data-act=next]");
 
       // Vidéo individuelle intégrable -> { iframe } ou { file } ; null sinon (dossier, médiathèque, domaine inconnu).
@@ -372,6 +373,8 @@
         dlg.setAttribute("aria-label", it.title);
         cap.textContent = it.caption;
         cap.hidden = !it.caption;
+        fb.hidden = it.kind === "photo" || !it.href;
+        if (it.href) { fbl.href = it.href; fbl.textContent = "Lecture indisponible ? Ouvrir la vidéo chez le diffuseur"; }
         prev.hidden = next.hidden = items.length < 2;
       }
       function open(list, i, from) {
@@ -409,7 +412,7 @@
         b.textContent = "Lire ici";
         b.setAttribute("aria-label", "Lire ici : " + title);
         b.addEventListener("click", function () {
-          open([{ kind: "video", iframe: e.iframe, file: e.file, title: title, caption: "" }], 0, b);
+          open([{ kind: "video", href: a.href, iframe: e.iframe, file: e.file, title: title, caption: "" }], 0, b);
         });
         a.parentNode.insertBefore(b, a.nextSibling);
         a.parentNode.classList.add("has-player");
@@ -430,7 +433,7 @@
   </script>
   <script>
     (function () {
-      var form =document.getElementById("contact-form"), status = document.getElementById("form-status");
+      var form = document.getElementById("contact-form"), status = document.getElementById("form-status");
       var fail = "Le message n'a pas pu être envoyé. Merci de réessayer dans quelques instants.";
       form.addEventListener("submit", function (e) {
         e.preventDefault();
