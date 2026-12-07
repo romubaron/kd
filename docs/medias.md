@@ -21,6 +21,8 @@ Un bouton « Lire ici » apparaît à côté du lien et ouvre un lecteur 16:9 mo
 
 - Les liens de médiathèque, de dossier ou de « review » Vimeo (Assises de l'économie de la mer 2025, médiathèque des Assises de la pêche 2026) ne sont **pas** intégrables : ils restent des liens externes, sans `data-embed` (et le JS ignore de toute façon les URL non reconnues). Pour les Assises de la mer, il faut obtenir les URL individuelles de chaque vidéo, avec intégration autorisée.
 - Si le diffuseur interdit l'intégration, ne pas la contourner : retirer `data-embed` et garder le lien externe.
+- Vérifier avant d'ajouter `data-embed` : `curl -s -o /dev/null -w '%{http_code}' "https://www.youtube.com/oembed?format=json&url=<URL encodée>"` répond `200` si l'intégration est autorisée, `401` si le diffuseur l'interdit.
+- Vérifié le 7 décembre 2026 : les 11 vidéos YouTube de `index.html` répondent `200` (intégration autorisée).
 - Fichiers vidéo : MP4 H.264/AAC (WebM en option), 720p, quelques dizaines de Mo au plus. La visionneuse n'ajoute pas de `<track>` : indiquer dans la carte si des sous-titres existent ailleurs.
 
 ## Galeries photo (scène, backstage, interviews)
