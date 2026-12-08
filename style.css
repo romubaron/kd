@@ -188,6 +188,13 @@ h3 { margin-top: var(--space-l); }
 .editorial-item figcaption { color: var(--muted); font-size: 0.85rem; }
 
 /* Lecteurs vidéo et galeries photo (voir docs/medias.md) */
+/* Miniature vidéo en tête de carte : image locale (images/videos/), rien de tiers avant le clic */
+.thumb { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-s); background: var(--line); }
+.thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.thumb .play { position: absolute; left: var(--space-xs); bottom: var(--space-xs); display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.75rem; padding: 0 var(--space-s); background: var(--card); color: var(--fg); border-radius: var(--radius-s); font-size: 0.85rem; font-weight: 600; }
+.thumb .play svg { fill: var(--accent); flex: none; }
+.thumb:hover .play, .thumb:focus-visible .play { background: var(--accent); color: var(--on-accent); }
+.thumb:hover .play svg, .thumb:focus-visible .play svg { fill: var(--on-accent); }
 .has-player { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-s); }
 .play-btn { padding: 0.1rem var(--space-s); font-size: 0.9rem; }
 .gallery { list-style: none; padding: 0; margin: var(--space-xs) 0 0; width: 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); gap: var(--space-xs); }
@@ -205,6 +212,8 @@ h3 { margin-top: var(--space-l); }
 
 @media (prefers-reduced-motion: no-preference) {
   .btn, .card, .list li, a.tag { transition: background-color 0.15s, color 0.15s, border-color 0.15s; }
+  .thumb img { transition: transform 0.4s ease; }
+  .thumb:hover img { transform: scale(1.03); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
