@@ -201,6 +201,10 @@ h3 { margin-top: var(--space-l); }
 .gallery a { display: block; border-radius: var(--radius-s); }
 .gallery img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-s); border: 1px solid var(--line); }
 .gallery a:hover img { border-color: var(--accent); }
+.gallery li[hidden] { display: none; }
+/* La dernière vignette visible annonce les photos suivantes, accessibles dans la visionneuse */
+.gallery a { position: relative; }
+.gallery-more { position: absolute; inset: 0; display: grid; place-items: center; border-radius: var(--radius-s); background: rgba(0, 0, 0, 0.55); color: #fff; font-size: 1.4rem; font-weight: 600; }
 .viewer { width: min(60rem, calc(100vw - 1rem)); max-height: calc(100vh - 1rem); padding: var(--space-s); background: var(--card); color: var(--fg); border: 1px solid var(--accent); border-radius: var(--radius-m); }
 .viewer::backdrop { background: rgba(0, 0, 0, 0.8); }
 .viewer-body--video iframe, .viewer-body--video video { display: block; width: 100%; aspect-ratio: 16 / 9; min-height: 200px; border: 0; background: #000; border-radius: var(--radius-s); }
