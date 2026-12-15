@@ -10,6 +10,10 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).parent
+# Chemin du site sur GitHub Pages (romubaron.github.io/kd/). 404.html doit utiliser des liens
+# absolus qui commencent par ce préfixe, car GitHub Pages la sert à n'importe quelle adresse.
+# Si le dépôt ou le domaine change : modifier ce préfixe et les liens de 404.html.
+BASE = "/kd/"
 
 
 class Page(HTMLParser):
@@ -64,8 +68,8 @@ def check(root):
             u = urlparse(ref)
             if u.scheme or u.netloc:
                 continue  # externe (https:, mailto:, tel:)
-            if u.path.startswith("/kd/"):
-                target = (root / u.path[len("/kd/"):]).resolve()  # racine GitHub Pages
+            if u.path.startswith(BASE):
+                target = (root / u.path[len(BASE):]).resolve()  # racine GitHub Pages
             else:
                 target = (f.parent / u.path).resolve() if u.path else f
             if target.is_dir():

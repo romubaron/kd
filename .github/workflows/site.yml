@@ -9,16 +9,15 @@ on:
   schedule:
     - cron: '17 5 * * *'
 
+# Lecture seule par défaut : seul le job deploy reçoit les droits d'écriture Pages.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - run: python3 check.py
 
   deploy:
@@ -30,18 +29,22 @@ jobs:
     concurrency:
       group: pages
       cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       # Derniers articles dans la copie publiée, sans commit. Si France 3 ne répond pas, un push
       # publie quand même (liste du dépôt) ; seule la mise à jour quotidienne passe en échec.
       - run: python3 articles.py
         continue-on-error: ${{ github.event_name != 'schedule' }}
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: .
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
