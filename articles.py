@@ -8,6 +8,7 @@ import html
 import re
 import sys
 import urllib.request
+from datetime import datetime
 from pathlib import Path
 
 SOURCE = "https://france3-regions.franceinfo.fr/redaction/klervi-dalibot"
@@ -31,6 +32,12 @@ def parse(page):
         seen.add(url)
         title = html.unescape(re.sub(r"<[^>]+>", "", title)).strip()
         title = re.sub(r'"([^"]+)"', r"« \1 »", title)
+        try:
+            datetime.strptime(date, "%d/%m/%Y")
+        except ValueError:
+            continue  # date impossible : balisage mal lu, carte ignorée
+        if not title:
+            continue
         articles.append((url, title, date))
     return articles[:COUNT]
 
@@ -61,6 +68,8 @@ def demo():
             '<span class="main-card__publication-date text-grey-light">le 03/11/2026</span></a>')
     arts = parse(card + card)  # doublon ignoré
     assert arts == [("https://france3-regions.franceinfo.fr/x/y-1.html", "« Titre » : test", "03/11/2026")], arts
+    bad = card.replace("y-1", "y-2").replace("03/11/2026", "45/13/2026") + card.replace("y-1", "y-3").replace("&quot;Titre&quot; : test", " ")
+    assert parse(bad) == [], parse(bad)  # date impossible ou titre vide : cartes ignorées
     page = f"<ul>\n{START}\n<li>vieux</li>\n{END}\n</ul>"
     out = update(page, arts)
     assert "vieux" not in out and "« Titre » : test" in out and out.count(START) == 1, out

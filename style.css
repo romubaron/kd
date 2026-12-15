@@ -125,8 +125,8 @@ nav a:hover { text-decoration: underline; }
 
 main { max-width: 60rem; margin: 0 auto; padding: 0 var(--space-m); }
 section { padding: var(--space-xl) 0; }
-section[id], .rubrique[id] { scroll-margin-top: 9rem; }
-@media (min-width: 700px) { section[id], .rubrique[id] { scroll-margin-top: 5rem; } }
+section[id] { scroll-margin-top: 9rem; }
+@media (min-width: 700px) { section[id] { scroll-margin-top: 5rem; } }
 .hero { display: grid; gap: var(--space-l); justify-items: center; text-align: center; padding: var(--space-l) 0 var(--space-xl); }
 .hero-photo { display: block; width: 100%; max-width: 16rem; height: auto; aspect-ratio: 720 / 900; object-fit: cover; border-radius: var(--radius-m); }
 .hero h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); margin: 0; }
@@ -136,7 +136,6 @@ section[id], .rubrique[id] { scroll-margin-top: 9rem; }
   .hero-cta { justify-content: flex-start; }
 }
 .tagline { color: var(--muted); font-size: 1.25rem; }
-
 
 .about h3 { margin: 1.5rem 0 0.6rem; }
 .tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-xs); }
@@ -153,14 +152,6 @@ footer { text-align: center; color: var(--muted); padding: var(--space-l); }
 
 h3 { margin-top: var(--space-l); }
 .meta { color: var(--muted); font-size: 0.9rem; }
-.list { padding: 0; list-style: none; }
-.list li { background: var(--card); border: 1px solid var(--line); padding: 0.9rem 1.1rem; border-radius: var(--radius-m); margin-bottom: 0.6rem; overflow-wrap: anywhere; }
-.list li:hover, .list li:focus-within { border-color: var(--accent); }
-.list .meta { display: block; }
-
-.rubrique { margin-top: 2.5rem; padding-left: var(--space-s); border-left: 4px solid var(--accent); }
-.rubrique h3 { margin-top: 0; color: var(--accent); font-size: 1.5rem; }
-.rubrique h4 { margin: 1.5rem 0 0.75rem; font-size: 1.1rem; }
 
 /* Réalisations : filtres (affichés par le JS) et cartes */
 .filters { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin: var(--space-m) 0 var(--space-xs); }
@@ -176,16 +167,13 @@ h3 { margin-top: var(--space-l); }
 .work-card .video-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-xs); }
 .work-card .video-hint { font-weight: 400; }
 
-/* Animation : deux références éditoriales ; <figure> facultative (visuel sourcé, légende obligatoire) */
+/* Animation : une carte par événement (texte, liens, miniature vidéo ou galerie photo facultatives) */
 .editorial { list-style: none; padding: 0; margin: var(--space-m) 0 0; display: grid; grid-template-columns: 1fr; gap: var(--space-m); }
 @media (min-width: 700px) { .editorial { grid-template-columns: repeat(2, 1fr); } }
 .editorial-item { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-xs); min-width: 0; overflow-wrap: anywhere; padding: var(--space-m); }
 .editorial-item h3 { margin: 0; font-size: 1.3rem; color: var(--accent); }
 .editorial-item p { margin: 0; }
 .editorial-item .video-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-xs); }
-.editorial-item figure { margin: 0 0 var(--space-xs); width: 100%; }
-.editorial-item figure img { display: block; width: 100%; height: auto; border-radius: var(--radius-m); }
-.editorial-item figcaption { color: var(--muted); font-size: 0.85rem; }
 
 /* Lecteurs vidéo et galeries photo (voir docs/medias.md) */
 /* Miniature vidéo en tête de carte : image locale (images/videos/), rien de tiers avant le clic */
@@ -211,7 +199,7 @@ h3 { margin-top: var(--space-l); }
 .viewer [hidden] { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .btn, .card, .list li, a.tag { transition: background-color 0.15s, color 0.15s, border-color 0.15s; }
+  .btn, .card, a.tag { transition: background-color 0.15s, color 0.15s, border-color 0.15s; }
   .thumb img { transition: transform 0.4s ease; }
   .thumb:hover img { transform: scale(1.03); }
 }

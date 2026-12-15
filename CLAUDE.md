@@ -13,5 +13,5 @@ Développé par Gravity (voir `gravity.yaml`) : une issue = une tâche, avec les
 - Ne pas inventer de faits sur Klervi : chaque info doit venir d'une source (France 3, Ginkio) ou de l'issue.
 
 ## Vérifier
-`python3 check.py` (lang, title, liens et ancres locaux). C'est la commande que Gravity et la CI lancent.
+`python3 check.py` : `lang` et `<title>`, un seul `<h1>` sans saut de niveau de titre, `alt`/`width`/`height` sur chaque `<img>`, `rel="noopener"` sur les liens `target="_blank"`, liens et ancres locaux, et marqueurs d'articles utilisables par `articles.py`. C'est la commande que Gravity et la CI lancent.
 Aperçu local : `python3 -m http.server` puis http://localhost:8000.
